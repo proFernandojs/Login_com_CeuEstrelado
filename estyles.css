@@ -1,0 +1,240 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: poppins, sans-serif;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #260f8a, #5c44a2);
+    position: relative;
+}
+
+.estrelas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Permite interação com elementos abaixo */
+    z-index: -1; /* Coloca atrás de outros elementos */
+}
+
+/* Criando múltiplas estrelas com posições aleatórias */
+.estrelas::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:  
+        radial-gradient(2px 2px at 15% 20%, #fff, transparent),
+        radial-gradient(3px 2px at 30% 45%, #fff, transparent),
+        radial-gradient(1px 1px at 50% 30%, #fff, transparent),
+        radial-gradient(2px 1px at 10% 40%, #fff, transparent),
+        radial-gradient(1px 3px at 20% 15%, #fff, transparent),
+        radial-gradient(2px 2px at 80% 70%, #fff, transparent),
+        radial-gradient(1px 1px at 40% 55%, #fff, transparent),
+        radial-gradient(3px 3px at 60% 30%, #fff, transparent),
+        radial-gradient(1px 1px at 10% 80%, #fff, transparent),
+        radial-gradient(2px 1px at 90% 90%, #fff, transparent);
+    animation: piscar 5s infinite ease-in-out;
+}
+
+/* Segunda camada de estrelas para mais variedade */
+.estrelas::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:  
+        radial-gradient(1px 1px at 25% 10%, #ffff88, transparent),
+        radial-gradient(3px 3px at 40% 55%, #ffff88, transparent),
+        radial-gradient(1px 1px at 70% 30%, #ffff88, transparent),
+        radial-gradient(2px 2px at 15% 40%, #ffff88, transparent),
+        radial-gradient(1px 1px at 25% 85%, #ffff88, transparent),
+        radial-gradient(1px 1px at 85% 70%, #ffff88, transparent),
+        radial-gradient(2px 2px at 45% 55%, #ffff88, transparent),
+        radial-gradient(1px 1px at 55% 30%, #ffff88, transparent),
+        radial-gradient(1px 1px at 20% 80%, #ffff88, transparent),
+        radial-gradient(3px 2px at 80% 90%, #ffff88, transparent);
+    animation: piscar 7s infinite ease-in-out alternate;
+}
+
+/* Animação de piscar */
+@keyframes piscar {
+    0%, 100% { opacity: 0.2; }
+    20%, 80% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+/* Adicionando algumas estrelas maiores que piscam em ritmos diferentes */
+.estrela-grande {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: piscarGrande 4s infinite ease-in-out;
+}
+
+/* Posições aleatórias para estrelas grandes */
+.estrela-grande:nth-child(1) {
+    width: 3px;
+    height: 3px;
+    top: 15%;
+    left: 20%;
+    animation-delay: 0.5s;
+}
+
+.estrela-grande:nth-child(2) {
+    width: 2px;
+    height: 2px;
+    top: 70%;
+    left: 50%;
+    animation-delay: 1s;
+}
+
+.estrela-grande:nth-child(3) {
+    width: 3px;
+    height: 3px;
+    top: 40%;
+    left: 80%;
+    animation-delay: 1.5s;
+}
+
+/* Animação diferente para estrelas grandes */
+@keyframes piscarGrande {
+    0%, 100% { 
+        opacity: 0.1; 
+        transform: scale(0.8);
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(1.2);
+        box-shadow: 0 0 5px 1px #ffffaa;
+    }
+}
+
+.formulario{
+    width: 400px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff; ;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    padding: 35px;
+    
+}
+
+.formulario h1{
+    font-size: 28px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.caixa-formulario{
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.caixa-formulario input{
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    color: #ffff;
+    background-color: rgba(255, 255, 255, 0.1);
+    font-size: 16px;
+    padding: 0 20px;
+}
+
+.caixa-formulario input::placeholder{
+    color: #fff;
+    opacity: 0.7;
+}
+
+.caixa-formulario i{
+    position: absolute;
+    right: 20px;
+    top: 25%;
+    font-size: 20px; 
+}
+
+.caixa-lembrar-esqueci{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.caixa-lembrar-esqueci label{
+    display: flex;
+    align-items: center;
+    gap: 10pz;
+}
+
+.caixa-lembrar-esqueci label input{
+    accent-color: rgb(127 2 215);
+}
+
+.caixa-lembrar-esqueci a{
+    text-decoration: none;
+    color: #fff;
+
+}
+
+.caixa-lembrar-esqueci a:hover{
+    text-decoration: underline;
+}   
+
+button{
+    width: 100%;
+    height: 45px;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    color: #0a0274;
+    background-color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+button:hover{
+    background-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px); 
+    border-color: rgb(10, 2, 124);     
+}
+
+.link-registro{
+    margin-top: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.link-registro a{
+    text-decoration: none;
+    color: #ffff88;
+    text-align: center;
+    font-weight: bold;
+}
+
+.link-registro a:hover{
+    text-decoration: underline;
+    color: #fff;    
+}
